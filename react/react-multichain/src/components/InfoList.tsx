@@ -11,6 +11,9 @@ export const InfoList = () => {
     const kitTheme = useAppKitTheme();
     const state = useAppKitState();
     const {address, caipAddress, isConnected, status, embeddedWalletInfo } = useAppKitAccount();
+    const eip155AccountState = useAppKitAccount({ namespace: 'eip155' })
+    const solanaAccountState = useAppKitAccount({ namespace: 'solana' })
+    //  const bip122AccountState = useAppKitAccount({ namespace: 'bip122' }) // for bitcoin
     const events = useAppKitEvents()
     const { walletInfo } = useWalletInfo()
 
@@ -20,6 +23,13 @@ export const InfoList = () => {
 
   return (
     < >
+        <section>
+            <h2>All Addresses</h2>
+            <pre>
+                Address EVM : {eip155AccountState.address}<br />
+                Addresss Solana: {solanaAccountState.address}<br />
+            </pre>
+        </section>
         <section>
             <h2>useAppKit</h2>
             <pre>
